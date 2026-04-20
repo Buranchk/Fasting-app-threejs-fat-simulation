@@ -1,0 +1,162 @@
+:root {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #112031;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.95), rgba(232, 236, 241, 0.85) 45%, rgba(213, 221, 231, 0.95)),
+    linear-gradient(135deg, #eff3f8, #dfe7ef);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+code {
+  border-radius: 0.35rem;
+  background: rgba(17, 32, 49, 0.08);
+  padding: 0.1rem 0.35rem;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem;
+  background: rgba(248, 250, 252, 0.8);
+  backdrop-filter: blur(16px);
+  border-right: 1px solid rgba(17, 32, 49, 0.08);
+  box-shadow: 0 12px 30px rgba(56, 76, 96, 0.08);
+  z-index: 1;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6d7c8d;
+}
+
+.control-panel h1 {
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  line-height: 1.05;
+}
+
+.panel-copy {
+  color: #4e5f70;
+  line-height: 1.6;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(17, 32, 49, 0.08);
+}
+
+.slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #f97316;
+  cursor: pointer;
+}
+
+.meta-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.meta-list div {
+  border-bottom: 1px solid rgba(17, 32, 49, 0.08);
+  padding-bottom: 0.9rem;
+}
+
+.meta-list dt {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6d7c8d;
+  margin-bottom: 0.35rem;
+}
+
+.meta-list dd {
+  color: #112031;
+  line-height: 1.5;
+}
+
+.viewport-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.viewport-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.95), transparent 30%),
+    radial-gradient(circle at 80% 0%, rgba(255, 196, 128, 0.28), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(208, 216, 226, 0.18));
+  pointer-events: none;
+}
+
+.scene-root {
+  width: 100%;
+  height: 100vh;
+}
+
+.scene-root canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .control-panel {
+    border-right: none;
+    border-bottom: 1px solid rgba(17, 32, 49, 0.08);
+    padding: 1.25rem;
+  }
+
+  .scene-root {
+    height: calc(100vh - 320px);
+    min-height: 420px;
+  }
+}
